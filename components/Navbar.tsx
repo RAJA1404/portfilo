@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { profile } from "@/data/portfolioData";
 
 const navLinks = [
@@ -67,51 +66,47 @@ export default function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-8 sm:pt-4 transition-all duration-300">
-      <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#050505]/70 px-2.5 shadow-sm backdrop-blur-2xl sm:h-16 sm:px-3">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/95">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-16 max-w-[1040px] items-center justify-between px-4 sm:px-6"
+      >
         <a
           href="#home"
-          className="group flex items-center gap-2 rounded-full px-2 sm:gap-3 transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-black sm:h-10 sm:w-10">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)]">
             RK
           </span>
-          <span className="hidden text-sm font-bold text-white sm:inline">
-            {profile.name}
-          </span>
+          <span>{profile.name}</span>
         </a>
-        <div className="hidden items-center gap-1 md:flex">
+
+        <div className="hidden items-center gap-5 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`text-sm font-medium transition-colors ${
                 active === link.id
-                  ? "text-white"
-                  : "text-zinc-300 hover:text-white"
+                  ? "text-[var(--accent)]"
+                  : "text-[var(--muted)] hover:text-[var(--text)]"
               }`}
             >
-              {active === link.id ? (
-                <motion.div
-                  layoutId="active-pill"
-                  className="absolute inset-0 rounded-full bg-white/10"
-                  initial={false}
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                />
-              ) : null}
-              <span className="relative z-10">{link.label}</span>
+              {link.label}
             </a>
           ))}
         </div>
+
         <a
           href={`mailto:${profile.email}`}
-          className="hidden rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105 active:scale-95 md:inline-flex"
+          className="hidden h-9 items-center justify-center rounded-[10px] bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] lg:inline-flex"
         >
           Contact
         </a>
+
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white hover:bg-white/10 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] lg:hidden"
           aria-label={
             isMenuOpen ? "Close navigation menu" : "Open navigation menu"
           }
@@ -119,54 +114,64 @@ export default function Navbar() {
           aria-controls="mobile-navigation-menu"
           onClick={() => setIsMenuOpen((current) => !current)}
         >
-          <span className="relative h-4 w-5">
-            <span
-              className={`absolute left-0 h-0.5 w-5 rounded-full bg-white transition-all duration-200 ${
-                isMenuOpen ? "top-2 rotate-45" : "top-0 rotate-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-white transition-all duration-200 ${
-                isMenuOpen ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`absolute left-0 h-0.5 w-5 rounded-full bg-white transition-all duration-200 ${
-                isMenuOpen ? "bottom-1.5 -rotate-45" : "bottom-0 rotate-0"
-              }`}
-            />
-          </span>
+          {isMenuOpen ? (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
         </button>
       </nav>
-      <AnimatePresence>
-        {isMenuOpen ? (
-          <motion.div
-            id="mobile-navigation-menu"
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 350, damping: 30 }}
-            className="mx-auto mt-3 max-h-[calc(100dvh-5rem)] max-w-7xl overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-[#050505]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden"
-          >
-            <div className="grid gap-1">
-              {mobileNavLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={`relative min-h-11 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                    active === link.id
-                      ? "bg-white/10 text-white"
-                      : "text-zinc-300 hover:bg-white/5 hover:text-white"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <span className="relative z-10">{link.label}</span>
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+
+      {isMenuOpen ? (
+        <div
+          id="mobile-navigation-menu"
+          className="border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 sm:px-6 lg:hidden"
+        >
+          <div className="mx-auto grid max-w-[1040px] gap-1">
+            {mobileNavLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`rounded-[8px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                  active === link.id
+                    ? "text-[var(--accent)]"
+                    : "text-[var(--muted)] hover:text-[var(--text)]"
+                }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-2 inline-flex h-10 items-center justify-center rounded-[10px] bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

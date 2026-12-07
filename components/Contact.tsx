@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/data/portfolioData";
 import MotionSection from "./MotionSection";
 import SectionHeading from "./SectionHeading";
@@ -105,40 +104,38 @@ export default function Contact() {
         description="For internships, full-stack roles, AI projects, or collaboration opportunities, contact Raja directly."
       />
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <motion.aside
-          className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-8"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          viewport={{ once: false, amount: 0.2 }}
-        >
-          <p className="text-sm font-semibold uppercase text-blue-300">
+        <aside className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             Contact Details
           </p>
-          <h3 className="mt-4 text-2xl font-semibold text-white sm:text-3xl">Raja K C</h3>
-          <div className="mt-7 space-y-5">
+          <h3 className="mt-3 text-xl font-semibold text-[var(--text)] sm:text-2xl">
+            Raja K C
+          </h3>
+          <div className="mt-6 space-y-4">
             <div>
-              <p className="text-sm text-zinc-500">Email</p>
+              <p className="text-xs text-[var(--muted)]">Email</p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-1 block break-words text-base font-semibold text-white transition hover:text-blue-300 sm:text-lg"
+                className="mt-1 block break-words text-sm font-medium text-[var(--text)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline sm:text-base"
               >
                 {profile.email}
               </a>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">Phone</p>
+              <p className="text-xs text-[var(--muted)]">Phone</p>
               <a
                 href={`tel:${profile.phone.replace(/\s/g, "")}`}
-                className="mt-1 block text-lg font-semibold text-white transition hover:text-blue-300"
+                className="mt-1 block text-sm font-medium text-[var(--text)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline sm:text-base"
               >
                 {profile.phone}
               </a>
             </div>
           </div>
-          <div className="mt-8">
-            <p className="text-sm font-semibold text-zinc-300">Social Links</p>
-            <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-6">
+            <p className="text-xs font-medium text-[var(--muted)]">
+              Social Links
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
@@ -147,7 +144,7 @@ export default function Contact() {
                   rel={
                     link.href.startsWith("mailto:") ? undefined : "noreferrer"
                   }
-                  className="min-h-11 rounded-full border border-white/10 bg-black/25 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-blue-400/40 hover:text-white"
+                  className="inline-flex h-9 items-center rounded-[8px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   {link.label}
                 </a>
@@ -156,102 +153,96 @@ export default function Contact() {
           </div>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-8 inline-flex w-full justify-center rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-400"
+            className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
           >
             Email Raja
           </a>
-        </motion.aside>
+        </aside>
 
-        <motion.form
+        <form
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-8"
+          className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6"
           noValidate
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          viewport={{ once: false, amount: 0.2 }}
         >
-          <AnimatePresence>
-            {isSent ? (
-              <motion.div
-                className="mb-6 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-5 py-4 text-sm font-medium text-emerald-200"
-                initial={{ opacity: 0, y: -12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              >
-                Message validated successfully. Please send it through email to
-                continue the conversation.
-              </motion.div>
-            ) : null}
-            {formError ? (
-              <motion.div
-                className="mb-6 rounded-2xl border border-red-400/30 bg-red-500/10 px-5 py-4 text-sm font-medium text-red-200"
-                initial={{ opacity: 0, y: -12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              >
-                {formError}
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+          {isSent ? (
+            <div className="mb-5 rounded-[8px] border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+              Message validated successfully. Please send it through email to
+              continue the conversation.
+            </div>
+          ) : null}
+          {formError ? (
+            <div className="mb-5 rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300">
+              {formError}
+            </div>
+          ) : null}
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="text-sm font-medium text-zinc-300">Name</span>
+              <span className="text-sm font-medium text-[var(--text)]">
+                Name
+              </span>
               <input
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
-                className="mt-2 min-h-12 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-blue-400/60"
+                className="mt-1.5 h-11 w-full rounded-[8px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 focus:outline-none"
                 placeholder="Your name"
               />
               {errors.name ? (
-                <p className="mt-2 text-sm text-red-300">{errors.name}</p>
+                <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                  {errors.name}
+                </p>
               ) : null}
             </label>
             <label className="block">
-              <span className="text-sm font-medium text-zinc-300">Email</span>
+              <span className="text-sm font-medium text-[var(--text)]">
+                Email
+              </span>
               <input
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
-                className="mt-2 min-h-12 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-blue-400/60"
+                className="mt-1.5 h-11 w-full rounded-[8px] border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 focus:outline-none"
                 placeholder="you@example.com"
                 type="email"
               />
               {errors.email ? (
-                <p className="mt-2 text-sm text-red-300">{errors.email}</p>
+                <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                  {errors.email}
+                </p>
               ) : null}
             </label>
           </div>
-          <label className="mt-5 block">
-            <span className="text-sm font-medium text-zinc-300">Message</span>
+          <label className="mt-4 block">
+            <span className="text-sm font-medium text-[var(--text)]">
+              Message
+            </span>
             <textarea
               value={form.message}
               onChange={(event) => updateField("message", event.target.value)}
-              className="mt-2 min-h-40 w-full resize-none rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-blue-400/60"
+              className="mt-1.5 min-h-36 w-full resize-none rounded-[8px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 focus:outline-none"
               placeholder="Tell Raja about the role, project, or collaboration."
             />
             {errors.message ? (
-              <p className="mt-2 text-sm text-red-300">{errors.message}</p>
+              <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                {errors.message}
+              </p>
             ) : null}
           </label>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <motion.button
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-12 w-full rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400 sm:w-auto"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
+              className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--accent)] px-6 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:w-auto"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
-            </motion.button>
+            </button>
             <a
               href={`mailto:${profile.email}`}
-              className="min-h-12 rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
+              className="inline-flex h-11 w-full items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
             >
               Open Email
             </a>
           </div>
-        </motion.form>
+        </form>
       </div>
     </MotionSection>
   );

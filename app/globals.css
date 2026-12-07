@@ -1,55 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F4F5;
+  --text: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-fg: #FFFFFF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B0F14;
+    --surface: #111827;
+    --surface-subtle: #161E29;
+    --text: #F3F4F6;
+    --muted: #9CA3AF;
+    --border: #1F2937;
+    --accent: #60A5FA;
+    --accent-hover: #93C5FD;
+    --accent-fg: #0B0F14;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  background: #050505;
+  background-color: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
 }
 
 body {
   min-height: 100vh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
   overflow-x: hidden;
   width: 100%;
 }
 
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  content: "";
-  background:
-    radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.16), transparent 28rem),
-    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.14), transparent 30rem),
-    #050505;
-}
-
-body::after {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
-  pointer-events: none;
+@media (min-width: 640px) {
+  body {
+    font-size: 17px;
+  }
 }
 
 main {
@@ -60,18 +57,21 @@ section {
   position: relative;
 }
 
-::selection {
-  background: rgba(59, 130, 246, 0.45);
-  color: white;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-@keyframes skill-shimmer {
-  0% { opacity: 0.4; }
-  50% { opacity: 1; }
-  100% { opacity: 0.4; }
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

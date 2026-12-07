@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import type { Project } from "@/data/portfolioData";
 
@@ -16,91 +15,84 @@ export default function ProjectCard({
   const visibleTech = project.technologies.slice(0, 4);
 
   return (
-    <motion.article
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white/5 p-5 sm:p-6"
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -8, scale: 1.015 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      viewport={{ once: false, amount: 0.2 }}
-    >
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-blue-500/15 via-violet-500/10 to-transparent opacity-80 transition group-hover:opacity-100" />
-      <div className="absolute inset-0 rounded-3xl border border-white/10 transition-colors duration-300 group-hover:border-blue-400/40" />
-
-      <div className="relative mb-5 overflow-hidden rounded-2xl bg-black/20 p-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-          <p className="text-sm font-medium text-blue-400">{project.type}</p>
+    <article className="flex h-full flex-col rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--accent)]">
+      <div className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            {project.type}
+          </p>
           {project.status ? (
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-zinc-300">
+            <span className="rounded-[6px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)]">
               {project.status}
             </span>
           ) : null}
         </div>
-        <div className="relative mt-4 h-32 overflow-hidden rounded-xl bg-white/5 sm:mt-5 sm:h-36">
+        <div className="relative mt-4 h-36 overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg)]">
           {project.imageUrl ? (
             <Image
               src={project.imageUrl}
               alt={project.imageAlt ?? `${project.title} preview`}
               fill
               sizes="(min-width: 1024px) 33vw, 100vw"
-              className="object-cover transition duration-500 group-hover:scale-105"
+              className="object-cover"
             />
           ) : null}
         </div>
       </div>
 
-      <div className="relative flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col">
         {project.badge ? (
-          <span className="mb-4 w-fit rounded-full bg-blue-500/20 px-3 py-1 text-[10px] font-bold tracking-widest text-blue-300 uppercase">
+          <span className="mb-3 w-fit rounded-[6px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--accent)]">
             {project.badge}
           </span>
         ) : null}
-        <h3 className="text-xl font-semibold text-white sm:text-2xl">
+        <h3 className="text-lg font-semibold text-[var(--text)]">
           {project.title}
         </h3>
-        <p className="mt-3 text-base leading-relaxed text-zinc-400">
+        <p className="mt-2 text-[16px] leading-[1.7] text-[var(--muted)]">
           {project.tagline}
         </p>
 
         {project.role ? (
-          <p className="mt-5 text-sm text-zinc-500">
+          <p className="mt-4 text-sm text-[var(--muted)]">
             Role:{" "}
-            <span className="font-semibold text-zinc-300">{project.role}</span>
+            <span className="font-medium text-[var(--text)]">
+              {project.role}
+            </span>
           </p>
         ) : null}
         {project.status ? (
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Status:{" "}
-            <span className="font-semibold text-blue-400">
+            <span className="font-medium text-[var(--accent)]">
               {project.status}
             </span>
           </p>
         ) : null}
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
           Tech Stack
         </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {visibleTech.map((technology) => (
             <span
               key={technology}
-              className="rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300"
+              className="rounded-[6px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--muted)]"
             >
               {technology}
             </span>
           ))}
         </div>
 
-        <motion.button
+        <button
           type="button"
-          className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-full bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20 sm:w-fit"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          className="mt-auto inline-flex h-11 w-full items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-fit"
+          style={{ marginTop: "1.5rem" }}
           onClick={() => onViewCaseStudy(project)}
         >
           View Case Study
-        </motion.button>
+        </button>
       </div>
-    </motion.article>
+    </article>
   );
 }

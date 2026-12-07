@@ -17,14 +17,14 @@ type CaseStudyListProps = {
 
 function CaseStudyList({ title, items }: CaseStudyListProps) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-black/25 p-4 sm:p-5">
-      <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">
+    <section className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-5">
+      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
         {title}
       </h4>
-      <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-300">
+      <ul className="mt-4 space-y-2.5 text-sm leading-[1.7] text-[var(--muted)]">
         {items.map((item) => (
           <li key={item} className="flex gap-3">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
             <span>{item}</span>
           </li>
         ))}
@@ -70,11 +70,12 @@ export default function ProjectCaseStudyModal({
     <AnimatePresence>
       {project ? (
         <motion.div
-          className="fixed inset-0 z-[90] bg-black/70 px-2 py-2 backdrop-blur-xl sm:px-6 sm:py-5"
+          className="fixed inset-0 z-[90] bg-black/55 px-3 py-3 sm:px-6 sm:py-6"
           data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
           role="presentation"
           onMouseDown={onClose}
         >
@@ -82,62 +83,62 @@ export default function ProjectCaseStudyModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-case-study-title"
-            className="mx-auto flex max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#050505] shadow-2xl shadow-blue-950/30 sm:max-h-[calc(100dvh-2.5rem)] sm:rounded-[2rem]"
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            className="mx-auto flex max-h-[calc(100dvh-1.5rem)] max-w-5xl flex-col overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--surface)] sm:max-h-[calc(100dvh-3rem)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-white/10 p-4 sm:gap-5 sm:p-8">
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--border)] p-5 sm:p-7">
               <div>
-                <p className="text-sm font-semibold uppercase text-blue-300">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   Case Study / {project.status}
                 </p>
                 <h3
                   id="project-case-study-title"
-                  className="mt-3 text-2xl font-semibold leading-tight text-white sm:text-5xl"
+                  className="mt-2 text-2xl font-semibold leading-tight text-[var(--text)] sm:text-3xl"
                 >
                   {project.title}
                 </h3>
-                <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-300 sm:text-lg">
+                <p className="mt-2 max-w-[65ch] text-base leading-[1.7] text-[var(--muted)]">
                   {project.tagline}
                 </p>
               </div>
               <button
                 type="button"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-xl text-white transition hover:bg-white/10"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-[8px] border border-[var(--border)] bg-[var(--bg)] text-base text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 aria-label="Close project case study"
                 onClick={onClose}
               >
-                x
+                ×
               </button>
             </div>
 
             <div
               ref={scrollContainerRef}
-              className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain p-4 outline-none sm:p-8"
+              className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain p-5 outline-none sm:p-7"
               data-lenis-prevent
               tabIndex={0}
               aria-label="Scrollable project case study content"
             >
               <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="space-y-6">
-                  <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-                    <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-300">
+                  <section className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-5">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                       Overview
                     </h4>
-                    <p className="mt-4 text-sm leading-7 text-zinc-300">
+                    <p className="mt-3 text-sm leading-[1.7] text-[var(--muted)]">
                       {project.caseStudy.overview}
                     </p>
-                    <h4 className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+                    <h4 className="mt-5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Tech Stack
                     </h4>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-3 flex flex-wrap gap-2">
                       {project.technologies.map((technology) => (
                         <span
                           key={technology}
-                          className="rounded-full border border-white/10 bg-black/30 px-3 py-1.5 text-xs text-zinc-300"
+                          className="rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs text-[var(--muted)]"
                         >
                           {technology}
                         </span>
@@ -146,19 +147,19 @@ export default function ProjectCaseStudyModal({
                   </section>
 
                   <section className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-black/25 p-4 sm:p-5">
-                      <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-300">
+                    <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                         Problem
                       </h4>
-                      <p className="mt-4 text-sm leading-7 text-zinc-300">
+                      <p className="mt-3 text-sm leading-[1.7] text-[var(--muted)]">
                         {project.problem}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-black/25 p-4 sm:p-5">
-                      <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">
+                    <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                         Solution
                       </h4>
-                      <p className="mt-4 text-sm leading-7 text-zinc-300">
+                      <p className="mt-3 text-sm leading-[1.7] text-[var(--muted)]">
                         {project.solution}
                       </p>
                     </div>
@@ -179,8 +180,8 @@ export default function ProjectCaseStudyModal({
                 </div>
 
                 <div className="space-y-6">
-                  <section className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-                    <div className="relative h-48 sm:h-80">
+                  <section className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg)]">
+                    <div className="relative h-52 sm:h-72">
                       {project.caseStudy.screenshots[0] ? (
                         <Image
                           src={project.caseStudy.screenshots[0].src}
@@ -190,28 +191,27 @@ export default function ProjectCaseStudyModal({
                           className="object-cover"
                         />
                       ) : null}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                     </div>
-                    <div className="p-4 sm:p-5">
-                      <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-300">
+                    <div className="border-t border-[var(--border)] p-5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                         Screenshots
                       </h4>
-                      <p className="mt-3 text-sm text-zinc-400">
+                      <p className="mt-2 text-sm text-[var(--muted)]">
                         {project.caseStudy.screenshots[0]?.title ??
                           "Project preview"}
                       </p>
                     </div>
                   </section>
 
-                  <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-                    <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-300">
+                  <section className="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-5">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                       Project Metrics
                     </h4>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       {project.caseStudy.metrics.map((metric) => (
                         <div
                           key={metric}
-                          className="rounded-2xl border border-white/10 bg-black/25 p-4 text-sm font-semibold text-zinc-200"
+                          className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm font-medium text-[var(--text)]"
                         >
                           {metric}
                         </div>

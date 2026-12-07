@@ -15,19 +15,18 @@ export default function LearningJourneySection({ items }: LearningJourneyProps) 
         description="Academic focus, project-based practice, and hands-on implementation connected to real portfolio work."
       />
       <div className="grid gap-5 md:grid-cols-3">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <article
             key={item.title}
-            className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
-            style={{ transform: `translateY(${index * 18}px)` }}
+            className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6"
           >
-            <p className="text-sm font-semibold text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               {item.status}
             </p>
-            <h3 className="mt-3 text-lg font-semibold text-white">
+            <h3 className="mt-3 text-lg font-semibold text-[var(--text)]">
               {item.title}
             </h3>
-            <p className="mt-3 text-sm text-zinc-400">
+            <p className="mt-2 text-sm leading-[1.7] text-[var(--muted)]">
               {item.issuer}
             </p>
           </article>
